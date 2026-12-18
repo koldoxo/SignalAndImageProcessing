@@ -1,0 +1,27 @@
+\section{Week 6 -- Multi-Layer Analysis \& 3D Correlation}
+\subsection{Learning objectives}
+Learners can organize layer images as a stack, register consecutive layers, associate candidate regions across layers, summarize persistence and spatial extent, and explain how post-build XCT/CT can serve as a complementary reference. They can also identify basic time-series operations for synchronized process signals.
+
+\subsection{Theory}
+A stack is an ordered collection of 2D images with explicit layer identifiers and acquisition metadata. Before comparing layers, verify dimensions, coordinate conventions, scale, and registration. Candidate association can use overlap, centroid distance, or feature similarity; the chosen rule and tolerance determine whether a track splits, merges, starts, or ends. Persistence across layers and spatial extent are useful descriptors, not proof of a 3D defect. Layer thickness and image-to-build registration are required before translating layer count into physical height.
+
+X-ray computed tomography (XCT/CT) is generally a post-build volumetric reference method. It can be registered to the build frame, but resolution, detectability, segmentation, and registration uncertainty limit apparent agreement. ELO studies of pores and uneven surfaces may inform modality-specific monitoring questions; they are not interchangeable with optical layer images \citep{lee2026}.
+
+Signal processing complements image stacks when timestamped sensor signals are available. Check sampling rate, units, missing data, and synchronization; then inspect trends and windows around layer events. FFT is an optional tool for periodic content in uniformly sampled signals, not a default image-analysis step.
+
+\subsection{Necessary mathematics}
+A stack $I_k(r,c)$ is indexed by layer $k$. For binary candidates $A_k$ and $A_{k+1}$, intersection-over-union is $|A_k\cap A_{k+1}|/|A_k\cup A_{k+1}|$ and can support association after registration. Centroid displacement is another criterion. A nominal vertical span may be estimated as $Nt$ for $N$ consecutive layers and layer thickness $t$, subject to missing layers and geometric uncertainty. For uniformly sampled signal $x[n]$ at sampling frequency $f_s$, the DFT summarizes frequency content at discrete bins; interpret it with awareness of windowing, leakage, and aliasing.
+
+\subsection{Practical examples}
+Index a small sequence with explicit layer IDs, check for missing or duplicate files, and visualize a synchronized stack or maximum-intensity projection. Register neighboring frames, detect candidate regions using earlier-week methods, and associate them with an inspectable rule. Visualize tracks and summarize duration and displacement. If synchronized signals exist, plot them against layer events; otherwise document the additional data requirement without fabricating a sensor stream. Describe a potential XCT comparison as post-build validation, including alignment needs.
+
+Use a sequence of checks before tracking: verify file-to-layer indexing; inspect missing or repeated frames; assess whether images share a stable coordinate frame; register only when evidence indicates it is needed; then compare association rules on a short sequence. Plot candidate tracks with source layer identifiers so every segment can be inspected in its original frame. Repeat the analysis with stricter and looser association tolerances and note which tracks change. This sensitivity check helps distinguish robust persistence from results driven by arbitrary thresholds. If time-series measurements are present, retain timestamps and document synchronization quality before relating a signal feature to any image event.
+
+\subsection{Application in Additive Manufacturing}
+Layer-wise persistence can prioritize candidates for investigation. XCT/CT can provide a post-build comparison when suitable data and registration are available. Avoid claiming image-derived persistence equals internal 3D continuity without independent evidence. Lee et al. is an ELO framework, not conventional optical LayerQam implementation \citep{lee2026}.
+
+\subsection{Key takeaways}
+Multi-layer analysis depends on correct ordering, registration, and explicit association rules. XCT is a complementary post-build reference; time-series and FFT topics are optional and data-dependent.
+
+\subsection{References}
+Lee et al. (2026) and Bonatti et al. (2025) provide E-PBF context for layer-wise analysis and correlation; full records are in the bibliography.

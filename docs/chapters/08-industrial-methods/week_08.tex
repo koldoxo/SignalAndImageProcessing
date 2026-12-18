@@ -1,0 +1,25 @@
+\section{Week 8 -- Industrial Processing \& Advanced Methods}
+\subsection{Learning objectives}
+Learners can organize the prototype into maintainable Python and C++17 components, plan automated tests, identify performance and memory bottlenecks, describe basic sensor-fusion tradeoffs, and critically survey deep learning and research directions without assuming they are prerequisites for a useful baseline.
+
+\subsection{Theory}
+A modular pipeline separates file I/O, metadata validation, preprocessing, segmentation, candidate measurement, multi-layer association, visualization, and evaluation. Python supports rapid experimentation; C++17 provides an industrial-style implementation target where performance or integration justifies the engineering effort. OpenCV is common to both. Preferred supporting tools are NumPy, SciPy, Matplotlib, Jupyter, and pytest in Python, and Eigen, FFTW, GoogleTest, and CMake in C++. Keep configuration explicit and outputs traceable. Tests should cover input validation, deterministic transformations, geometric edge cases, and end-to-end behavior on small fixtures.
+
+Performance work starts with measurement. Avoid unnecessary copies, understand image dtype and memory layout, process large stacks incrementally where appropriate, and record runtime and peak memory alongside output equivalence. Sensor fusion combines observations only when timing, coordinate systems, calibration, and uncertainty are understood. Deep learning can model complex patterns but requires representative labeled data, careful splits, leakage controls, and deployment monitoring. An interpretable baseline is an essential comparison.
+
+\subsection{Necessary mathematics}
+For a simple fusion example with independent estimates $x_i$ and variances $\sigma_i^2$, inverse-variance weighting gives $\hat{x}=\left(\sum_i x_i/\sigma_i^2\right)/\left(\sum_i1/\sigma_i^2\right)$. Independence and unbiasedness are strong assumptions; correlated sensors require a covariance model. For performance, compare runtime as a function of image count and size and distinguish algorithm time from I/O. Preserve evaluation splits and metrics across alternative implementations to ensure comparisons are fair.
+
+\subsection{Practical examples}
+Refactor the prior weeks' pipeline into named stages with clear input/output contracts. Add pytest and GoogleTest cases for representative boundary conditions; use synthetic fixtures for known behavior and keep real-data limitations explicit. Provide a CMake project structure when beginning C++ work, but do not duplicate algorithm logic unnecessarily before profiling. Benchmark representative image sizes, record memory use, and verify Python/C++ outputs against common fixtures. Treat FFT as optional supplementary signal analysis. Survey deep learning and current research critically; implementation of a trained model is not a required outcome.
+
+Complete the week with a staged engineering review: draw module boundaries and data contracts; add tests around invalid inputs and deterministic outputs; profile a representative case before changing implementation; check memory behavior for a multi-layer stack; and write a short extension proposal for sensor fusion or learning-based methods. For any proposed fusion, list required synchronization and calibration metadata. For a learning-based extension, identify label sources, build-level data splits, class imbalance, and a baseline comparison. Separate what has been demonstrated in this learning project from what would require new data, domain expertise, or industrial qualification.
+
+\subsection{Application in Additive Manufacturing}
+The final goal is a modest, tested layer-wise candidate-detection workflow that can be audited and extended. LayerQam/optical layer images are conventional optical images; ELO uses backscattered-electron detector signals; NIR/IR imaging is not visible optical imaging. XCT/CT is generally a post-build reference. Published studies do not establish or describe Colibrium's internal implementation. LPBF findings and general reviews are useful context but require E-PBF-specific validation before transfer \citep{bonatti2025,croset2021,arnold2018,mohr2020,harbig2022,abouelnour2022,taherkhani2023,cao2026}.
+
+\subsection{Key takeaways}
+Modularity, tests, provenance, and measured performance matter more than premature optimization. Sensor fusion and deep learning are optional extensions requiring suitable synchronized data, labels, and validation. Eight weeks provide an introductory practice path, not mastery of industrial monitoring systems.
+
+\subsection{References}
+See the shared bibliography for E-PBF sources and clearly separated LPBF/review context.

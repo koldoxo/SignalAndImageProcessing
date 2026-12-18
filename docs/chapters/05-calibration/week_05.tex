@@ -1,0 +1,25 @@
+\section{Week 5 -- Calibration \& Quantitative Analysis}
+\subsection{Learning objectives}
+Learners can convert image measurements to physical units when calibration is available, relate image and build coordinates, perform basic image registration, report geometric features with units, and identify major sources of measurement uncertainty.
+
+\subsection{Theory}
+Calibration establishes a mapping between pixel and physical coordinates. In the simplest axis-aligned case, constant pixel spacing converts each axis independently; a more general mapping can include translation, rotation, scale, distortion, or perspective. Registration estimates a transformation that aligns images or an image to a reference. Report the transform and the evidence used to estimate it. Geometric features include area, length, orientation, and distance, but their uncertainty depends on pixel sampling, segmentation, calibration, registration, and repeatability.
+
+Distinguish image row/column, image x/y, machine/build coordinates, and nominal CAD coordinates. Apply transformations consistently and document axis direction and origin. Calibration is modality- and setup-specific: an electron-optical calibration/validation result cannot automatically be applied to visible optical or NIR images \citep{arnoldkorner2022}.
+
+\subsection{Necessary mathematics}
+For axis-aligned pixels with spacing $s_x,s_y$, $x=x_0+c s_x$ and $y=y_0+r s_y$, subject to chosen origin and axis directions. For an affine map, homogeneous coordinates satisfy $\tilde{\mathbf{x}}=H\tilde{\mathbf{p}}$, where $H$ contains scale, rotation, shear, and translation. Estimate parameters from matched landmarks and inspect residuals on independent check points. If length is $L=sn$ for spacing $s$ and pixel count $n$, a first-order independent-error approximation is $u_L^2\approx(nu_s)^2+(su_n)^2$. This omits correlated and model errors, which must be considered separately.
+
+\subsection{Practical examples}
+Use a calibration target or documented reference dimension to estimate pixel scale. Verify it with separate check features rather than only fitting points. Register a pair of images using repeatable landmarks; visualize overlays and residual displacement. Measure selected regions in pixels and calibrated units, retain coordinate transforms, and prepare a short uncertainty budget including calibration, segmentation, and registration contributions. If no valid calibration data are available, report results in pixels and list the missing evidence.
+
+Proceed from a one-dimensional scale estimate to two-dimensional mapping: inspect calibration evidence; calculate scale and units; verify with independent check points; compare an unregistered and registered overlay; and prepare the uncertainty note. Keep fitting points separate from check points so residuals are informative. State assumptions such as constant scale, negligible distortion, or planar geometry. When these assumptions are not defensible, label the affine map as a local approximation rather than a universal machine-coordinate transform. Include point correspondences, transform direction, axis conventions, residual summary, and calibration source so another learner can reproduce the mapping.
+
+\subsection{Application in Additive Manufacturing}
+Arnold and Körner study calibration and validation of ELO metrology against XCT; Renner et al. reconstruct surface topography from electron-optical images and compare against a surface reference. These motivate careful coordinate mapping and uncertainty reporting for their specific modalities, not transfer of ELO calibration to LayerQam optical images \citep{arnoldkorner2022,renner2022}.
+
+\subsection{Key takeaways}
+A physical measurement requires a valid scale and coordinate mapping. Record transform, units, residuals, and uncertainty. Do not report precision beyond the available sampling and calibration evidence.
+
+\subsection{References}
+Arnold and Körner (2022); Renner et al. (2022). Full DOI and publication details appear in the bibliography.

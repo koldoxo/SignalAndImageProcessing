@@ -1,0 +1,25 @@
+\section{Week 3 -- Image Segmentation}
+\subsection{Learning objectives}
+Learners can produce and inspect binary masks using global, adaptive, and Otsu thresholding; explain erosion, dilation, opening, and closing; and distinguish an image-derived mask from CAD/STL-derived geometry.
+
+\subsection{Theory}
+Segmentation assigns pixels to regions. A global threshold uses one intensity cutoff for the whole image; adaptive thresholding computes local cutoffs where illumination varies; Otsu's method chooses a global threshold by optimizing separation of two histogram classes. These are useful baselines, not guarantees that a mask corresponds to a physical defect or part. Inspect masks overlaid on their source and identify gradients, overlap, saturation, powder texture, and other failure modes.
+
+A binary mask stores membership, commonly as zero and one. Morphological erosion shrinks foreground regions, dilation expands them, opening (erosion then dilation) can remove small foreground structures, and closing (dilation then erosion) can bridge narrow gaps. The structuring element and its scale determine which features change. CAD/STL-derived masks instead project nominal geometry into an image coordinate system; they require scale, registration, and a documented projection or rasterization method. A nominal part footprint is not the observed melt or surface boundary.
+
+\subsection{Necessary mathematics}
+For grayscale image $I$, global thresholding is $M(r,c)=1$ when $I(r,c)>T$ and zero otherwise. Otsu selects $T$ to maximize between-class variance, $\sigma_B^2(T)=\omega_0(T)\omega_1(T)[\mu_0(T)-\mu_1(T)]^2$, across candidate thresholds. Adaptive methods substitute a local statistic for $T$. With a structuring element $B$, erosion retains positions where $B$ fits inside foreground and dilation adds positions where $B$ overlaps foreground. Relate $B$ to pixel scale and expected feature size; check boundary behavior and the effect on small connected regions.
+
+\subsection{Practical examples}
+On a representative image, compare global, Otsu, and adaptive threshold results using consistent display limits. Track foreground fraction and connected-region count as simple diagnostics. Apply small opening/closing operations and document exactly what changed; avoid treating morphology as an innocuous cleanup. Build a part mask from an available image, CAD projection, or carefully noted annotation, and record its source and alignment. Keep threshold values, local-window size, and structuring-element parameters in configuration. Deliver masks and overlays that another learner can inspect.
+
+A practical progression is to inspect the image histogram and choose a global baseline; compare Otsu's threshold with that baseline; test adaptive thresholding on a region with varying illumination; vary one morphology parameter at a time; and finish with an overlay review of boundary and small-feature behavior. For each mask, record foreground fraction, connected-region count, and at least one visual failure case. If a CAD/STL projection is available, keep its mask separate from intensity-derived masks and document alignment. A reader should be able to tell whether a boundary came from measured pixels, manual annotation, or nominal design geometry without examining implementation code.
+
+\subsection{Application in Additive Manufacturing}
+Segmentation may isolate a part footprint, ROI, or candidate surface indication in a layer-wise image. A CAD-derived mask can focus analysis, but registration error can exclude true edge regions or include irrelevant powder. Electron-optical calibration studies are relevant to mapping and validation within ELO; they do not establish calibration for an optical camera \citep{arnoldkorner2022}.
+
+\subsection{Key takeaways}
+Thresholding and morphology create operational masks, not physical truth. Verify overlays, scales, and coordinate alignment; preserve the distinction between measured appearance and nominal geometry. A mask's provenance and parameters are part of the result.
+
+\subsection{References}
+Arnold and Körner's ELO calibration study is cited for coordinate-mapping context; the sensor modality distinction remains explicit.

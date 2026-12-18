@@ -1,0 +1,29 @@
+\section{Week 1 -- Image Fundamentals \& Data Acquisition}
+\subsection{Learning objectives}
+By the end of this module, learners can describe a digital image as sampled, quantized data; distinguish pixel count, spatial resolution, bit depth, and dynamic range; inspect image values and metadata with Python/OpenCV; and document a repeatable first analysis of a layer-wise monitoring image.
+
+\subsection{Theory}
+A grayscale image is a two-dimensional array $I[r,c]$; color images add channels. Pixel count specifies the array dimensions, while spatial resolution relates pixels to physical size. Bit depth limits the number of representable intensity codes: for an unsigned $b$-bit integer, there are $2^b$ possible codes. Dynamic range describes an intensity span; it is not synonymous with resolution. File format, color space, orientation, compression, and metadata affect interpretation. Preserve the source and record conversions rather than silently changing the data.
+
+A layer-wise image is an observation associated with a build layer, not a direct measurement of internal defect volume. Record the acquisition stage, sensor modality, layer identifier, build context, coordinate convention, pixel scale, exposure/contrast information if available, and provenance. Distinguish conventional optical layer images (including LayerQam context), near-infrared (NIR) images, and electron-optical (ELO) signals: these are different sensing modalities and should not be treated as interchangeable \citep{bonatti2025,croset2021,arnold2018}.
+
+\subsection{Necessary mathematics}
+Sampling maps a continuous scene onto a pixel grid. Features smaller than the sampling interval may be lost or represented inconsistently; this is a practical form of aliasing. Quantization maps measured intensity $x$ to one of a finite set of codes. For a known interval $[x_{\min},x_{\max}]$, a simple conversion to $b$ bits is
+\[
+q = \operatorname{round}\!\left(\frac{x-x_{\min}}{x_{\max}-x_{\min}}(2^b-1)\right).
+\]
+This equation explains scaling but does not justify discarding raw values. In an initial inspection, compare array shape, dtype, minimum, maximum, and representative unique values. Pixel values alone do not reveal physical units or sensor meaning.
+
+\subsection{Practical examples}
+Using a small, lawfully accessible example image, load it without resizing and inspect shape, dtype, channel count, and intensity range. Display it with an explicit grayscale or color convention and keep display scaling separate from the stored data. Record source identifier, file format, image dimensions, software versions, and any metadata. Repeat on a second format if available and note conversion differences. The reproducible analysis record—not a detector—is this week's practice outcome.
+
+A useful five-session progression is: (1) compare pixel grids and image sizes; (2) inspect bit depth, dtype, range, and quantization with a small numeric example; (3) compare file formats and metadata while preserving the original; (4) inspect the available layer-wise acquisition context and explicitly list unknowns; and (5) rerun the analysis from a clean session and write a short data card. At each session, reserve the final ten minutes for a dated note: what changed, what was observed, and what cannot yet be concluded. If no suitable manufacturing image is available, practice with a clearly labeled public image and keep manufacturing metadata fields unknown rather than inventing them.
+
+\subsection{Application in Additive Manufacturing}
+Create an image data record that separates pixel array from metadata: build, part, layer, sensor type, acquisition stage, coordinate transform, calibration, and source. Mark unknown fields unknown rather than guessing. Published E-PBF studies provide examples of visible optical layer images, NIR monitoring, and ELO sensing; the source must be identified before comparing or processing them \citep{bonatti2025,croset2021,arnold2018}.
+
+\subsection{Key takeaways}
+An image is sampled data embedded in acquisition context. Pixel coordinates are not physical coordinates until calibrated. Preserve raw values, record provenance, and identify the modality before applying algorithms.
+
+\subsection{References}
+See the shared bibliography for the studies used as modality-specific reading context. The literature review's DOI links are preserved there for verification.

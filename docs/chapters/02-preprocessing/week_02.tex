@@ -1,0 +1,25 @@
+\section{Week 2 -- Image Preprocessing}
+\subsection{Learning objectives}
+Learners can build a documented preprocessing sequence; compare intensity normalization, histogram equalization, and CLAHE; select Gaussian or median filtering for an explicit noise assumption; and apply a region of interest (ROI) or part mask without losing traceability to the source image.
+
+\subsection{Theory}
+Preprocessing changes values and can suppress either noise or meaningful details. Linear intensity normalization maps a selected range to a target range. Histogram equalization redistributes intensities using the cumulative histogram; CLAHE applies a clipped local version to limit excessive contrast amplification. Gaussian filtering averages nearby pixels with distance-weighted contributions and is useful for approximately Gaussian noise. Median filtering replaces a pixel with the neighborhood median and is often robust to isolated impulse-like outliers. No filter is universally preferable: compare outputs against the original and the feature scale of interest.
+
+Artifacts include uneven illumination, saturation, sensor noise, scratches, powder texture, shadows, and acquisition-specific patterns. An ROI limits analysis to a relevant region; a part mask encodes known geometry. Keep a mask as a separate, provenance-bearing data product. Avoid normalizing each image independently if later comparisons rely on absolute intensity. Signal-processing intuition helps interpret noise and filtering, while all smoothing risks attenuating high-frequency details.
+
+\subsection{Necessary mathematics}
+For chosen input limits $a,b$, min--max normalization is $I'=(I-a)/(b-a)$, with clipping and the $a=b$ case handled explicitly. A normalized histogram has bin probabilities $p_k$; equalization maps intensity $k$ approximately through its cumulative probability $\sum_{j\leq k}p_j$. A Gaussian kernel is proportional to $\exp(-(x^2+y^2)/(2\sigma^2))$ and is normalized to sum to one; $\sigma$ sets the smoothing scale. A median filter is nonlinear and has no single convolution kernel. Tune parameters using representative images and inspect whether important edges or small candidates disappear.
+
+\subsection{Practical examples}
+Design a deterministic pipeline with named steps: load; validate shape and dtype; select and record intensity transform; filter only when justified; apply ROI/part mask; save configuration and output references. Compare original, normalized, equalized, CLAHE, Gaussian, and median outputs side by side. Record kernel size, $\sigma$, clip limit, tile size, and mask source. Use fixed parameters across a comparison set and document any exceptions. The week's deliverable is a reproducible preprocessing specification, not a claim that one transform is optimal for all builds.
+
+For a five-session progression, start with visualization and intensity-range checks; next compare fixed-range and per-image normalization; then compare global equalization with CLAHE; then test Gaussian and median filters on the same region; finally assemble, rerun, and document the pipeline. For every comparison, retain a copy of the input and state one expected benefit and one possible harm before running the transform. Review differences at both full-frame and feature scale. A pipeline should make transformation order explicit, since normalization before filtering may not have the same effect as filtering before normalization. Save settings alongside outputs so results can be regenerated without relying on notebook state.
+
+\subsection{Application in Additive Manufacturing}
+Layer-wise E-PBF images may contain uneven contrast and process-related texture. Preprocessing can aid inspection but can also erase weak or small indications. Sensor and acquisition differences matter: a visible optical image, NIR/IR image, and electron-optical signal have different response characteristics. NIR and ELO papers therefore inform modality context, not transferable parameter choices for an optical camera \citep{croset2021,arnold2018}.
+
+\subsection{Key takeaways}
+Preprocessing is a documented measurement transformation. Select it based on the noise/artifact model and target scale, retain the original, and avoid image-wise transforms that undermine comparability. Filtering is useful only when the change in signal is understood.
+
+\subsection{References}
+See Croset et al. for NIR E-PBF monitoring and Arnold et al. for backscattered-electron sensing; both are deliberately distinguished from conventional optical imaging in this module.

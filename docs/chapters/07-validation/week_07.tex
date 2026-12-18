@@ -1,0 +1,30 @@
+\section{Week 7 -- Validation \& Quality Assessment}
+\subsection{Learning objectives}
+Learners can define a ground-truth protocol, calculate a confusion matrix and precision, recall, and F1 score, distinguish false positives from false negatives, document annotation agreement, and compare image-derived measurements with XCT or another reference while stating limitations.
+
+\subsection{Theory}
+Validation begins with a target definition: what counts as a candidate, a defect, a matched detection, and a correct measurement? Ground truth may come from expert annotation, process records, or another modality; each has uncertainty. Separate development examples from a held-out evaluation set where feasible. Specify matching rules, including spatial tolerance and handling of multiple detections per reference object. Report results at the level being evaluated (pixel, component, layer, or build) rather than mixing them.
+
+A confusion matrix counts true positives (TP), false positives (FP), true negatives (TN), and false negatives (FN). Precision answers what fraction of predictions are correct; recall answers what fraction of reference positives were detected. F1 combines precision and recall through their harmonic mean. Accuracy can mislead when positives are rare. Inter-annotator agreement quantifies consistency but does not establish physical truth. XCT/CT comparison must account for its own detection limits and registration uncertainty.
+
+\subsection{Necessary mathematics}
+\[
+\text{Precision}=\frac{TP}{TP+FP},\qquad
+\text{Recall}=\frac{TP}{TP+FN},\qquad
+F_1=2\frac{\text{Precision}\cdot\text{Recall}}{\text{Precision}+\text{Recall}}.
+\]
+Define zero-denominator handling. For categorical labels, Cohen's $\kappa=(p_o-p_e)/(1-p_e)$ compares observed agreement $p_o$ with chance-expected agreement $p_e$; it is sensitive to prevalence and should accompany raw counts. For geometric comparison, report the distance or overlap measure and tolerance used, not only a score.
+
+\subsection{Practical examples}
+Prepare an annotation guide with positive/negative definitions, exclusions, and examples. Label a small sample independently with a second reviewer if possible, adjudicate disagreements, and retain original labels. Evaluate a frozen pipeline using a declared matching rule; show confusion matrix, precision, recall, F1, and representative false-positive/false-negative cases. If comparing with XCT, describe registration and reference limitations. Save inputs, versioned parameters, and a reproducible report. Clearly state when sample size or public data availability limits conclusions.
+
+An introductory validation cycle can be organized as follows: define the unit of evaluation and annotation rules; annotate a pilot set and revise ambiguous definitions; freeze the pipeline and matching tolerance; compute counts and metrics on the declared evaluation sample; and review representative errors with a second reader where feasible. Preserve disagreements instead of silently replacing labels, and record how adjudication was performed. Report the number of builds, layers, regions, or objects as appropriate, since many correlated patches from one build are not equivalent to independent builds. If only a small sample is available, emphasize descriptive results and uncertainty rather than implying broad generalization.
+
+\subsection{Application in Additive Manufacturing}
+Published defect detection and ELO calibration/validation studies provide context for evaluation design, but reported metrics are specific to their data and ground-truth protocol \citep{bonatti2025,arnoldkorner2022}. A result on LPBF data or another sensor should not be transferred directly to E-PBF performance claims. XCT is a useful post-build reference where available, not an infallible label source.
+
+\subsection{Key takeaways}
+A metric is meaningful only with an explicit target, reference, matching rule, and data split. Show errors and uncertainty; agreement with a reference modality is not a claim of perfect ground truth.
+
+\subsection{References}
+Bonatti et al. (2025); Arnold and Körner (2022). DOI links and full metadata appear in the shared bibliography.

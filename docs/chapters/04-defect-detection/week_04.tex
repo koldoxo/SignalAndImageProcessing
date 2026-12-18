@@ -1,0 +1,25 @@
+\section{Week 4 -- Defect Detection}
+\subsection{Learning objectives}
+Learners can extract connected components and contours from a binary mask, calculate bounding boxes and basic area/shape descriptors, and create a transparent candidate-screening rule while distinguishing candidates from confirmed defects.
+
+\subsection{Theory}
+Connected-component analysis groups foreground pixels according to a chosen connectivity (4- or 8-neighbor in a 2D grid). Contour extraction traces region boundaries. Each component can be described by pixel area, bounding box, centroid, perimeter, aspect ratio, and compactness. These are geometric descriptors of a segmented region, not direct material properties. Thresholding and morphology determine which objects exist, so measurements inherit segmentation errors.
+
+A first detector should return defect candidates with coordinates, features, and a reviewable visualization. Simple artifact filters can reject candidates outside a known ROI, below an explicitly justified minimum size, or with a documented shape rule. Avoid labeling every candidate a defect. Candidate rules should remain interpretable and record the thresholds that produced them; later validation determines utility. Keep examples of retained and rejected components to reveal failure modes.
+
+\subsection{Necessary mathematics}
+For a component containing $A$ foreground pixels, calibrated pixel area $s_xs_y$ gives projected area $A_{\mathrm{phys}}=A s_xs_y$. A bounding box can be represented as $(x_{\min},y_{\min},w,h)$; aspect ratio is $\max(w,h)/\min(w,h)$ when both dimensions are positive. One simple compactness measure is $4\pi A/P^2$, where $P$ is perimeter; rasterization affects its value, especially for small regions. If pixel spacing is unknown or anisotropic, report pixel units or apply the two axis scales separately instead of asserting millimeters.
+
+\subsection{Practical examples}
+Given a segmentation mask, enumerate components and store labels and measurements in a table. Draw contours and bounding boxes over the original image, not only over the mask. Compare 4- and 8-connectivity on diagonally touching regions. Add one or two conservative artifact filters and show before/after counts and representative examples. The deliverable is an initial 2D candidate pipeline with documented assumptions, not an industrially qualified detector or a material certification.
+
+Build the exercise in small, inspectable increments: first enumerate components with no filters; next add contours and measurement output; then compare connectivity choices and confirm units; then introduce one artifact rule and inspect accepted and rejected examples; finally rerun the full process and produce a candidate gallery. Keep thresholds in a configuration record, and avoid tuning against the same examples later used to claim success. Include at least one case where segmentation merges nearby regions or splits a single region. Discuss whether the issue originates in image acquisition, preprocessing, threshold choice, or connectivity; this error analysis is part of the deliverable.
+
+\subsection{Application in Additive Manufacturing}
+Bonatti et al. is the closest cited example for screening E-PBF layer-wise optical images and correlating detections across layers with CT comparison. Its conclusions remain specific to its dataset, acquisition, and protocol; optical anomalies are not automatically critical internal defects \citep{bonatti2025}. Bäreis et al. examines crack monitoring from ELO detector signals, a distinct modality from conventional optical images \citep{bareis2023}.
+
+\subsection{Key takeaways}
+Components and contours support reproducible measurement of segmented regions. Candidate generation is not defect confirmation; retain visual evidence, units, parameters, and rejected cases. Interpret published results within their sensor and dataset scope.
+
+\subsection{References}
+Bonatti et al. (2025) and Bäreis et al. (2023); complete records and DOI links are in the shared bibliography.
